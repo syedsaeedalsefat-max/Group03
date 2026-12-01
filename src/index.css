@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0b0f14;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Industrial custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3648;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3c4a61;
+}
+
+/* Industrial range input styling */
+input[type='range'].industrial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e2736;
+  border: 1px solid #2b3648;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].industrial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #ff6b1a;
+  border: 2px solid #f8fafc;
+  box-shadow: 0 0 10px rgba(255, 107, 26, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].industrial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #ff823d;
+}
+
+input[type='range'].industrial-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #ff6b1a;
+  border: 2px solid #f8fafc;
+  box-shadow: 0 0 10px rgba(255, 107, 26, 0.55);
+  cursor: pointer;
+}
+
+@keyframes trip-flash {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.2);
+  }
+}
+
+.animate-trip-flash {
+  animation: trip-flash 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Subtle industrial grid backdrop */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(43, 54, 72, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 54, 72, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
